@@ -1,0 +1,26 @@
+[project]
+name = "sprite-extractor"
+version = "0.1.0"
+description = "CLI tool for extracting individual sprites from sprite sheets."
+readme = "README.md"
+authors = [
+    { name = "BananaGrill", email = "" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "argparse>=1.4.0",
+    "pillow>=13.0.0",
+    "rich>=15.0.0",
+]
+
+[project.scripts]
+sprite-extractor = "sprite_extractor.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
