@@ -1,4 +1,4 @@
-# ✦ Sprite Extractor
+# ⋆⭒˚.⋆ Sprite Extractor ⋆⭒˚.⋆
 
 A lightweight Python CLI tool for extracting individual sprites from sprite sheets. Designed for pixel artists and game developers, featuring a retro-inspired terminal interface with an animated ASCII starfield.
 
