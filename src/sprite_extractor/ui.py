@@ -6,6 +6,7 @@ from rich.table import Table
 from sprite_extractor.templates.theme import console
 from sprite_extractor.utility.image import InputImage, validate_format
 from sprite_extractor.utility.path import normalize_path
+from sprite_extractor.exporters import get_available_exporters
 
 
 def ask_image_path() -> Path:
@@ -52,6 +53,39 @@ def ask_tile_height() -> int:
         "[primary]›[/primary] Tile height",
         console=console,
     )
+    
+def ask_format() -> list[str]:
+    """Prompt the user to select additional export formats."""
+    available_formats = get_available_exporters()
+
+    console.print(
+        f"Available formats: {', '.join(available_formats)}",
+        style="secondary",
+    )
+    console.print(
+        "Separate formats with a comma or press Enter to skip.",
+        style="secondary",
+    )
+
+    while True:
+        raw_formats = Prompt.ask(
+            "[primary]›[/primary] Export formats",
+            default="",
+            show_default=False,
+            console=console,
+        )
+
+        formats = [
+            value.strip().lower()
+            for value in raw_formats.split(",")
+            if value.strip()
+        ]
+
+        if all(value in available_formats for value in formats):
+            return list(dict.fromkeys(formats))
+
+        show_error("Unsupported export format. Please try again.")
+    
 
 
 def ask_output(default: Path) -> Path:

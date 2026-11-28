@@ -1,6 +1,8 @@
 import argparse
 from pathlib import Path
 
+from sprite_extractor.exporters import get_available_exporters
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
@@ -36,6 +38,15 @@ def parse_args() -> argparse.Namespace:
         type=Path,
         default=None,
         help=" ⋆⭒˚.⋆ Output directory for extracted sprites ⋆⭒˚.⋆",
+    )
+    
+    parser.add_argument(
+        "-e",
+        "--export",
+        nargs="+",
+        choices=get_available_exporters(),
+        default=None,
+        help="  ⋆⭒˚.⋆ Export sprites in ready-to-use formats. ⋆⭒˚.⋆",
     )
 
     parser.add_argument(

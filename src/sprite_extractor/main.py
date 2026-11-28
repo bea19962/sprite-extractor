@@ -5,6 +5,7 @@ from sprite_extractor.templates.theme import console
 from sprite_extractor.ui import (
     ask_image_path,
     ask_output,
+    ask_format,
     ask_tile_height,
     ask_tile_width,
     show_error,
@@ -13,6 +14,7 @@ from sprite_extractor.ui import (
     show_success,
 )
 from sprite_extractor.utility.image import get_image_metadata
+from sprite_extractor.exporters.scss import export_scss
 
 
 def main() -> None:
@@ -46,6 +48,12 @@ def main() -> None:
 
         if tile_height is None:
             tile_height = ask_tile_height()
+        
+        # Export formats   
+        export_formats = args.export
+
+        if export_formats is None:
+            export_formats = ask_format()
 
         # Determine the output directory
         output_directory = args.output
@@ -68,9 +76,19 @@ def main() -> None:
                 tile_height,
                 output_directory=output_directory,
             )
+            
+            for sprite in exported_sprites:
+                show_success(sprite.name)
 
-        for sprite in exported_sprites:
-            show_success(sprite.name)
+            if "scss" in export_formats:
+                scss_path = export_scss(
+                    sprites=exported_sprites,
+                    tile_width=tile_width,
+                    tile_height=tile_height,
+                    output_directory=output_directory,
+                )
+
+                show_success(scss_path.name)
 
         show_section("EXTRACTION COMPLETE")
 
