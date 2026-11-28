@@ -4,14 +4,14 @@ A tiny cli tool for extracting sprites from tile sheets.
 
 ![cli_header](image.png)
 
-## Features
+## ⋆⭒˚.⋆ Features ⋆⭒˚.⋆
 
 - Extract sprites using custom tile dimensions.
 - Automatically skip completely transparent tiles.
 - Export individual sprites as PNG files.
 - If your terminal supports drag-and-drop, you can drag and drop.
 
-## TODO
+## ⋆⭒˚.⋆ TODO ⋆⭒˚.⋆
 - Image format validation (check if it is a png, jpeg and etc).
 - User-defined output directory.
 - Confirmation before overwriting existing sprite files.
@@ -19,12 +19,12 @@ A tiny cli tool for extracting sprites from tile sheets.
 - SCSS border boilerplate code if asked
 - Maybe something for GODOT
 
-## Requirements
+## ⋆⭒˚.⋆ Requirements ⋆⭒˚.⋆
 
 - Python 3.13 or higher
 - [uv](https://docs.astral.sh/uv/)
 
-## Installation
+## ⋆⭒˚.⋆ Installation ⋆⭒˚.⋆
 
 ```bash
 git clone https://github.com/bea19962/sprite-extractor.git
@@ -32,7 +32,7 @@ cd sprite-extractor
 uv sync
 ```
 
-## Usage
+## ⋆⭒˚.⋆ Usage ⋆⭒˚.⋆
 
 Start the interactive CLI:
 
@@ -57,7 +57,7 @@ sprites_tiles/
 └── sprite_1_0.png
 ```
 
-## Built with
+## ⋆⭒˚.⋆ Built with ⋆⭒˚.⋆
 
 - **Python** — Core application
 - **Pillow** — Image processing
