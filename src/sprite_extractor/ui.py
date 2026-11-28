@@ -12,6 +12,7 @@ from rich.theme import Theme
 WIDTH: Final[int] = 60
 HEIGHT: Final[int] = 12
 INTRO_DURATION: Final[float] = 2.5
+STARS: Final[int] = 40
 
 THEME = Theme(
     {
@@ -30,7 +31,7 @@ console = Console(theme=THEME)
 LOGO = r"""
   ___ ___ ___ ___ _____ ___
  / __| _ \ _ \_ _|_   _| __|
- \__ \  _/   /| |  | | | _|
+\__ \  _/   /| |  | | | _|
  |___/_| |_|_\___| |_| |___|
 
       E X T R A C T O R
@@ -97,7 +98,7 @@ def show_intro(duration: float = INTRO_DURATION) -> None:
             random.randrange(height),
             random.randrange(12),
         )
-        for _ in range(40)
+        for _ in range(STARS)
     ]
 
     # Starts the live terminal animation.
