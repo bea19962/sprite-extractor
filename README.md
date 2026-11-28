@@ -1,4 +1,5 @@
-# ⋆⭒˚.⋆ Sprite Extractor ⋆⭒˚.⋆
+<img width="631" height="233" alt="image" src="https://github.com/user-attachments/assets/1994ccd7-3180-4343-b28e-3c5db3121fae" />
+
 
 A tiny cli tool for extracting sprites from tile sheets.
 
