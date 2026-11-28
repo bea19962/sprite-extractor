@@ -7,6 +7,7 @@ def extract_sprites(
     image_path: Path,
     tile_width: int,
     tile_height: int,
+    output_directory: Path | None = None,
 ) -> list[Path]:
     """
     Divides the source image into equally sized tiles and exports
@@ -28,8 +29,11 @@ def extract_sprites(
     if image.width % tile_width or image.height % tile_height:
         raise ValueError("Image dimensions must be divisible by the tile size.")
 
-    output_directory = image_path.parent / f"{image_path.stem}_tiles"
-    output_directory.mkdir(exist_ok=True)
+    if output_directory is None:
+        output_directory = image_path.parent / f"{image_path.stem}_tiles"
+
+    output_directory = output_directory.expanduser()
+    output_directory.mkdir(parents=True, exist_ok=True)
 
     columns = image.width // tile_width
     rows = image.height // tile_height

@@ -29,7 +29,15 @@ def parse_args() -> argparse.Namespace:
         type=int,
         help=" ⋆⭒˚.⋆ Tile height in pixels ⋆⭒˚.⋆",
     )
-    
+
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=None,
+        help=" ⋆⭒˚.⋆ Output directory for extracted sprites ⋆⭒˚.⋆",
+    )
+
     parser.add_argument(
         "-h",
         "--help",

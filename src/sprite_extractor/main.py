@@ -9,6 +9,7 @@ from sprite_extractor.ui import (
     show_intro,
     show_section,
     show_success,
+    ask_output,
 )
 
 
@@ -19,6 +20,7 @@ def main() -> None:
     show_section("EXTRACTION SETTINGS")
 
     try:
+        # Recieve image
         image_path = args.image_path
 
         if image_path is None:
@@ -32,11 +34,21 @@ def main() -> None:
         tile_width = args.width
         tile_height = args.height
 
+        # Widht and Height validation
         if tile_width is None:
             tile_width = ask_tile_width()
 
         if tile_height is None:
             tile_height = ask_tile_height()
+
+        # Determine the output directory
+        output_directory = args.output
+
+        if output_directory is None:
+            default_directory = image_path.parent / f"{image_path.stem}_tiles"
+            output_directory = ask_output(default_directory)
+
+        output_directory = output_directory.expanduser()
 
         show_section("EXTRACTING SPRITES")
 
@@ -48,6 +60,7 @@ def main() -> None:
                 image_path,
                 tile_width,
                 tile_height,
+                output_directory=output_directory,
             )
 
         for sprite in exported_sprites:
@@ -56,8 +69,6 @@ def main() -> None:
         show_section("EXTRACTION COMPLETE")
 
         show_success(f"Successfully exported {len(exported_sprites)} sprites!")
-
-        output_directory = image_path.parent / f"{image_path.stem}_tiles"
 
         console.print(
             f"Output directory: {output_directory}",
