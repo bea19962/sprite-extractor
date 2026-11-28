@@ -2,9 +2,11 @@ import random
 import time
 from typing import Final
 
-from rich.console import Console
 from rich.live import Live
 from rich.text import Text
+
+from sprite_extractor.templates.theme import console
+
 
 WIDTH: Final[int] = 60
 HEIGHT: Final[int] = 12
@@ -54,7 +56,6 @@ def render_starfield(
 
 
 def show_intro(
-    console: Console,
     duration: float = INTRO_DURATION,
 ) -> None:
     """Display an animated starfield with a centered ASCII logo."""

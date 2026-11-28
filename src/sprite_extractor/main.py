@@ -1,15 +1,15 @@
 from sprite_extractor.cli import parse_args
 from sprite_extractor.extractor import extract_sprites
+from sprite_extractor.templates.banner import show_intro
+from sprite_extractor.templates.theme import console
 from sprite_extractor.ui import (
     ask_image_path,
+    ask_output,
     ask_tile_height,
     ask_tile_width,
-    console,
     show_error,
-    show_intro,
     show_section,
     show_success,
-    ask_output,
 )
 
 
