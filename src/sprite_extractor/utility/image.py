@@ -1,10 +1,23 @@
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Final
 
 from PIL import Image
 
+SUPPORTED_FORMATS: Final[frozenset[str]] = frozenset(
+    {
+        "PNG",
+        "JPG",
+        "JPEG",
+        "WEBP",
+        "BMP",
+        "TIF",
+        "TIFF",
+    }
+)
 
-@dataclass(frozen=True)
+
+@dataclass
 class InputImage:
     path: Path
     width: int
@@ -25,3 +38,8 @@ def get_image_metadata(image_path: Path) -> InputImage:
             mode=image.mode,
             file_size=image_path.stat().st_size,
         )
+
+
+def validate_format(image_path: Path) -> bool:
+    """Check whether the image has a supported file extension."""
+    return image_path.suffix.lower() in SUPPORTED_FORMATS

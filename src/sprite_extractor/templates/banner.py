@@ -7,7 +7,6 @@ from rich.text import Text
 
 from sprite_extractor.templates.theme import console
 
-
 WIDTH: Final[int] = 60
 HEIGHT: Final[int] = 12
 INTRO_DURATION: Final[float] = 2.5

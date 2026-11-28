@@ -12,8 +12,6 @@ A tiny cli tool for extracting sprites from tile sheets.
 - If your terminal supports drag-and-drop, you can drag and drop.
 
 ## ⋆⭒˚.⋆ TODO ⋆⭒˚.⋆
-- Image format validation (check if it is a png, jpeg and etc).
-- User-defined output directory.
 - Confirmation before overwriting existing sprite files.
 - Batch processing of multiple sprite sheets.
 - SCSS border boilerplate code if asked

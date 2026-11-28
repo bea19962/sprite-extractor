@@ -1,13 +1,11 @@
 from pathlib import Path
 
 from rich.prompt import IntPrompt, Prompt
-
-from sprite_extractor.templates.theme import console
-from sprite_extractor.utility.path import normalize_path
-
 from rich.table import Table
 
-from sprite_extractor.utility.image import InputImage
+from sprite_extractor.templates.theme import console
+from sprite_extractor.utility.image import InputImage, validate_format
+from sprite_extractor.utility.path import normalize_path
 
 
 def ask_image_path() -> Path:
@@ -29,13 +27,17 @@ def ask_image_path() -> Path:
             "[primary]›[/primary] Image path",
             console=console,
         )
+        image_path = normalize_path(raw_path)
 
-        image_path = Path(raw_path.strip().strip("\"'")).expanduser()
+        if not image_path.is_file():
+            show_error("File not found. Please try again.")
+            continue
 
-        if image_path.is_file():
-            return image_path
+        if not validate_format(image_path):
+            show_error("Unsupported image format. Please try again.")
+            continue
 
-        show_error("File not found. Please try again.")
+        return image_path
 
 
 def ask_tile_width() -> int:
@@ -94,6 +96,7 @@ def show_error(message: str) -> None:
 def show_section(title: str) -> None:
     console.print()
     console.rule(title, style="primary")
+
 
 def show_image_metadata(image: InputImage) -> None:
     """Display the metadata of the input image."""
