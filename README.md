@@ -52,14 +52,26 @@ Extracted sprites are saved in a directory alongside the original image:
 sprites_tiles/
 ├── sprite_0_0.png
 ├── sprite_0_1.png
-└── sprite_1_0.png
+└── ...
 ```
+
+## ⋆⭒˚.⋆ Available arguments ⋆⭒˚.⋆
+
+| Argument         | Description                            |
+| ---------------- | -------------------------------------- |
+| `image_path`     | Path to the sprite sheet               |
+| `-w`, `--width`   | Tile width in pixels                   |
+| `-H`, `--height`  | Tile height in pixels                  |
+| `-o`, `--output`  | Custom output directory                |
+| `-e`, `--export`  | Export sprites in ready-to-use formats |
+| `-h`, `--help`    | Display available arguments            |
 
 ## ⋆⭒˚.⋆ Built with ⋆⭒˚.⋆
 
 - **Python** — Core application
 - **Pillow** — Image processing
 - **Rich** — Terminal interface
+- **Jinja2** — Template generation
 - **uv** — Project and dependency management
 - **Ruff** — Linting and formatting
 
