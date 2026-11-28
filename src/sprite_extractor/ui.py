@@ -8,6 +8,7 @@ from rich.live import Live
 from rich.prompt import IntPrompt, Prompt
 from rich.text import Text
 from rich.theme import Theme
+from sprite_extractor.utillity.path import normalize_path
 
 WIDTH: Final[int] = 60
 HEIGHT: Final[int] = 12
@@ -172,6 +173,28 @@ def ask_tile_height() -> int:
         console=console,
     )
 
+
+def ask_output(default: Path) -> Path:
+    """Ask the user to specify an output directory."""
+    console.print(
+        "Enter an output folder or press Enter to use the default.",
+        style="secondary",
+    )
+
+    while True:
+        raw_path = Prompt.ask(
+            "[primary]›[/primary] Output folder",
+            default=str(default),
+            console=console,
+        )
+
+        output_directory = normalize_path(raw_path)
+
+        if output_directory.exists() and not output_directory.is_dir():
+            show_error("The specified path is not a directory.")
+            continue
+
+        return output_directory
 
 def show_success(message: str) -> None:
     console.print(
