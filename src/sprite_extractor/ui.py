@@ -5,6 +5,10 @@ from rich.prompt import IntPrompt, Prompt
 from sprite_extractor.templates.theme import console
 from sprite_extractor.utility.path import normalize_path
 
+from rich.table import Table
+
+from sprite_extractor.utility.image import InputImage
+
 
 def ask_image_path() -> Path:
     """
@@ -90,3 +94,25 @@ def show_error(message: str) -> None:
 def show_section(title: str) -> None:
     console.print()
     console.rule(title, style="primary")
+
+def show_image_metadata(image: InputImage) -> None:
+    """Display the metadata of the input image."""
+    show_section("IMAGE METADATA")
+
+    table = Table(
+        show_header=False,
+        box=None,
+        padding=(0, 2),
+    )
+
+    table.add_column(style="secondary")
+    table.add_column(style="primary")
+
+    table.add_row("Filename", image.path.name)
+    table.add_row("Width", f"{image.width} px")
+    table.add_row("Height", f"{image.height} px")
+    table.add_row("Format", image.format or "Unknown")
+    table.add_row("Color mode", image.mode)
+    table.add_row("File size", f"{image.file_size / 1024:.2f} KiB")
+
+    console.print(table)

@@ -1,0 +1,27 @@
+from dataclasses import dataclass
+from pathlib import Path
+
+from PIL import Image
+
+
+@dataclass(frozen=True)
+class InputImage:
+    path: Path
+    width: int
+    height: int
+    format: str | None
+    mode: str
+    file_size: int
+
+
+def get_image_metadata(image_path: Path) -> InputImage:
+    """Collect metadata from the input image."""
+    with Image.open(image_path) as image:
+        return InputImage(
+            path=image_path,
+            width=image.width,
+            height=image.height,
+            format=image.format,
+            mode=image.mode,
+            file_size=image_path.stat().st_size,
+        )

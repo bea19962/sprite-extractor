@@ -12,6 +12,8 @@ from sprite_extractor.ui import (
     show_success,
 )
 
+from sprite_extractor.utility.image import get_image_metadata
+from sprite_extractor.ui import show_image_metadata
 
 def main() -> None:
     args = parse_args()
@@ -30,6 +32,10 @@ def main() -> None:
 
         if not image_path.is_file():
             raise FileNotFoundError(image_path)
+        
+        # Collect and display image metadata
+        image_metadata = get_image_metadata(image_path)
+        show_image_metadata(image_metadata)
 
         tile_width = args.width
         tile_height = args.height
