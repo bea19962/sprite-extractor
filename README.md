@@ -2,7 +2,7 @@
 
 A tiny cli tool for extracting sprites from tile sheets.
 
-![cli_](image.png)
+![cli_header](image.png)
 
 ## Features
 
