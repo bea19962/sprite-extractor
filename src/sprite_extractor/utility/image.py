@@ -42,4 +42,5 @@ def get_image_metadata(image_path: Path) -> InputImage:
 
 def validate_format(image_path: Path) -> bool:
     """Check whether the image has a supported file extension."""
-    return image_path.suffix.lower() in SUPPORTED_FORMATS
+    extension = image_path.suffix.lstrip(".").upper()
+    return extension in SUPPORTED_FORMATS
