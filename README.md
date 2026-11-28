@@ -7,15 +7,11 @@ A tiny cli tool for extracting sprites from tile sheets.
 ## ⋆⭒˚.⋆ Features ⋆⭒˚.⋆
 
 - Extract sprites using custom tile dimensions.
-- Automatically skip completely transparent tiles.
+- Skips completely transparent tiles.
 - Export individual sprites as PNG files.
 - If your terminal supports drag-and-drop, you can drag and drop.
+- SCSS export
 
-## ⋆⭒˚.⋆ TODO ⋆⭒˚.⋆
-- Confirmation before overwriting existing sprite files.
-- Batch processing of multiple sprite sheets.
-- SCSS border boilerplate code if asked
-- Maybe something for GODOT
 
 ## ⋆⭒˚.⋆ Requirements ⋆⭒˚.⋆
 
@@ -76,5 +72,11 @@ sprites_tiles/
 - **Ruff** — Linting and formatting
 
 ---
+
+## ⋆⭒˚.⋆ TODO ⋆⭒˚.⋆
+- Confirmation before overwriting existing sprite files.
+- Batch processing of multiple sprite sheets.
+- SCSS border boilerplate code if asked
+- Maybe something for GODOT
 
 Made by **⋆⭒˚.⋆ BananaGrill ⋆⭒˚.⋆** 
