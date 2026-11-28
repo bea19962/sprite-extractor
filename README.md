@@ -1,20 +1,21 @@
 # ⋆⭒˚.⋆ Sprite Extractor ⋆⭒˚.⋆
 
-A lightweight Python CLI tool for extracting individual sprites from sprite sheets. Designed for pixel artists and game developers, featuring a retro-inspired terminal interface with an animated ASCII starfield.
+A tiny cli tool for extracting sprites from tile sheets.
 
 ## Features
 
 - Extract sprites using custom tile dimensions.
 - Automatically skip completely transparent tiles.
 - Export individual sprites as PNG files.
-- Interactive prompts and terminal drag-and-drop support.
-- Animated ASCII introduction with a lavender color theme.
+- If your terminal supports drag-and-drop, you can drag and drop.
 
 ## TODO
 - Image format validation (check if it is a png, jpeg and etc).
 - User-defined output directory.
 - Confirmation before overwriting existing sprite files.
 - Batch processing of multiple sprite sheets.
+- SCSS border boilerplate code if asked
+- Maybe something for GODOT
 
 ## Requirements
 
@@ -24,7 +25,7 @@ A lightweight Python CLI tool for extracting individual sprites from sprite shee
 ## Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/bea19962/sprite-extractor.git
 cd sprite-extractor
 uv sync
 ```
