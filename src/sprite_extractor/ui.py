@@ -54,7 +54,8 @@ def ask_tile_height() -> int:
         "[primary]›[/primary] Tile height",
         console=console,
     )
-    
+
+
 def ask_format() -> list[str]:
     """Prompt the user to select additional export formats."""
     available_formats = get_available_exporters()
@@ -77,16 +78,13 @@ def ask_format() -> list[str]:
         )
 
         formats = [
-            value.strip().lower()
-            for value in raw_formats.split(",")
-            if value.strip()
+            value.strip().lower() for value in raw_formats.split(",") if value.strip()
         ]
 
         if all(value in available_formats for value in formats):
             return list(dict.fromkeys(formats))
 
         show_error("Unsupported export format. Please try again.")
-    
 
 
 def ask_output(default: Path) -> Path:
@@ -110,7 +108,8 @@ def ask_output(default: Path) -> Path:
             continue
 
         return output_directory
-    
+
+
 def ask_overwrite(output_directory: Path) -> bool:
     """Ask the user whether to overwrite existing files."""
     console.print(
@@ -123,6 +122,16 @@ def ask_overwrite(output_directory: Path) -> bool:
         default=False,
         console=console,
     )
+
+
+def ask_continue() -> bool:
+    """Ask the user whether to extract another sprite sheet."""
+    return Confirm.ask(
+        "[primary]›[/primary] Extract another sprite sheet?",
+        default=False,
+        console=console,
+    )
+
 
 def show_success(message: str) -> None:
     console.print(

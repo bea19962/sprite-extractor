@@ -6,6 +6,7 @@ from sprite_extractor.ui import (
     ask_image_path,
     ask_output,
     ask_overwrite,
+    ask_continue,
     ask_format,
     ask_tile_height,
     ask_tile_width,
@@ -16,12 +17,35 @@ from sprite_extractor.ui import (
 )
 from sprite_extractor.utility.image import get_image_metadata
 from sprite_extractor.exporters.scss import export_scss
+import sys
 
 
 def main() -> None:
+    """Run the Sprite Extractor application."""
     args = parse_args()
+    interactive = len(sys.argv) == 1
 
     show_intro()
+
+    while True:
+        run_extraction(args)
+
+        if not interactive or not ask_continue():
+            break
+
+    if interactive:
+        console.print(
+            "Thank you for using Sprite Extractor!",
+            style="secondary",
+        )
+
+
+if __name__ == "__main__":
+    main()
+
+
+def run_extraction() -> None:
+
     show_section("EXTRACTION SETTINGS")
 
     try:
@@ -49,8 +73,8 @@ def main() -> None:
 
         if tile_height is None:
             tile_height = ask_tile_height()
-        
-        # Export formats   
+
+        # Export formats
         export_formats = args.export
 
         if export_formats is None:
@@ -62,10 +86,10 @@ def main() -> None:
         if output_directory is None:
             default_directory = image_path.parent / f"{image_path.stem}_tiles"
             output_directory = ask_output(default_directory)
-            
+
         output_directory = output_directory.expanduser()
 
-        # override folder 
+        # override folder
         if output_directory.is_dir() and any(output_directory.iterdir()):
             if not args.overwrite and not ask_overwrite(output_directory):
                 console.print("Extraction cancelled.", style="secondary")
@@ -83,7 +107,7 @@ def main() -> None:
                 tile_height,
                 output_directory=output_directory,
             )
-            
+
             for sprite in exported_sprites:
                 show_success(sprite.name)
 
