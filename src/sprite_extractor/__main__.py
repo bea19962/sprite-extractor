@@ -1,13 +1,17 @@
+import argparse
+import sys
+
 from sprite_extractor.cli import parse_args
+from sprite_extractor.exporters.scss import export_scss
 from sprite_extractor.extractor import extract_sprites
 from sprite_extractor.templates.banner import show_intro
 from sprite_extractor.templates.theme import console
 from sprite_extractor.ui import (
+    ask_continue,
+    ask_format,
     ask_image_path,
     ask_output,
     ask_overwrite,
-    ask_continue,
-    ask_format,
     ask_tile_height,
     ask_tile_width,
     show_error,
@@ -16,9 +20,7 @@ from sprite_extractor.ui import (
     show_success,
 )
 from sprite_extractor.utility.image import get_image_metadata
-from sprite_extractor.exporters.scss import export_scss
-import sys
-import argparse
+
 
 
 def main() -> None:
@@ -40,9 +42,6 @@ def main() -> None:
             style="secondary",
         )
 
-
-if __name__ == "__main__":
-    main()
 
 
 def run_extraction(args: argparse.Namespace) -> None:
