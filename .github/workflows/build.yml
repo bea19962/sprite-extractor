@@ -56,7 +56,7 @@ jobs:
           --onefile
           --name ${{ matrix.name }}
           --collect-all sprite_extractor
-          src/sprite_extractor/main.py
+          src/sprite_extractor/__main__.py
 
       # Make the executable available to the release job.
       - name: Upload executable
