@@ -1,4 +1,5 @@
 """Visual theme configuration for Sprite Extractor."""
+
 import shutil
 from typing import Final
 

@@ -6,7 +6,5 @@ def get_available_exporters() -> list[str]:
     directory = Path(__file__).parent
 
     return sorted(
-        file.stem
-        for file in directory.glob("*.py")
-        if not file.name.startswith("_")
+        file.stem for file in directory.glob("*.py") if not file.name.startswith("_")
     )

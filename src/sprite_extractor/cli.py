@@ -39,7 +39,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help=" ⋆⭒˚.⋆ Output directory for extracted sprites ⋆⭒˚.⋆",
     )
-    
+
     parser.add_argument(
         "-e",
         "--export",
@@ -48,7 +48,7 @@ def parse_args() -> argparse.Namespace:
         default=None,
         help="  ⋆⭒˚.⋆ Export sprites in ready-to-use formats. ⋆⭒˚.⋆",
     )
-    
+
     parser.add_argument(
         "--overwrite",
         action="store_true",
