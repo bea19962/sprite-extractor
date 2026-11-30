@@ -2,6 +2,7 @@ from pathlib import Path
 
 from rich.prompt import IntPrompt, Prompt
 from rich.table import Table
+from rich.prompt import Confirm
 
 from sprite_extractor.templates.theme import console
 from sprite_extractor.utility.image import InputImage, validate_format
@@ -109,7 +110,19 @@ def ask_output(default: Path) -> Path:
             continue
 
         return output_directory
+    
+def ask_overwrite(output_directory: Path) -> bool:
+    """Ask the user whether to overwrite existing files."""
+    console.print(
+        f"Output directory already exists: {output_directory}",
+        style="secondary",
+    )
 
+    return Confirm.ask(
+        "[primary]›[/primary] Overwrite existing files?",
+        default=False,
+        console=console,
+    )
 
 def show_success(message: str) -> None:
     console.print(
