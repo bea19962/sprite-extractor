@@ -18,6 +18,7 @@ from sprite_extractor.ui import (
 from sprite_extractor.utility.image import get_image_metadata
 from sprite_extractor.exporters.scss import export_scss
 import sys
+import argparse
 
 
 def main() -> None:
@@ -44,7 +45,7 @@ if __name__ == "__main__":
     main()
 
 
-def run_extraction() -> None:
+def run_extraction(args: argparse.Namespace) -> None:
 
     show_section("EXTRACTION SETTINGS")
 
