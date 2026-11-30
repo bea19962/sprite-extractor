@@ -1,5 +1,6 @@
-name: Build Sprite Extractor
+name: Build and Release Sprite Extractor
 
+# Trigger manually or when a version tag is pushed.
 on:
   workflow_dispatch:
   push:
@@ -7,7 +8,7 @@ on:
       - "v*"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -16,11 +17,24 @@ jobs:
 
     strategy:
       fail-fast: false
+
       matrix:
-        os:
-          - windows-latest
-          - ubuntu-22.04
-          - macos-latest
+        include:
+          - os: windows-latest
+            name: sprite-extractor-windows-x64
+            extension: .exe
+
+          - os: ubuntu-22.04
+            name: sprite-extractor-linux-x64
+            extension: ""
+
+          - os: macos-15
+            name: sprite-extractor-macos-arm64
+            extension: ""
+
+          - os: macos-15-intel
+            name: sprite-extractor-macos-x64
+            extension: ""
 
     steps:
       - name: Checkout repository
@@ -35,17 +49,40 @@ jobs:
       - name: Install dependencies
         run: uv sync --locked --python 3.13
 
+      # Generate a standalone executable for the current OS.
       - name: Build executable
         run: >
           uv run pyinstaller
           --onefile
-          --name sprite-extractor
+          --name ${{ matrix.name }}
           --collect-all sprite_extractor
           src/sprite_extractor/main.py
 
+      # Make the executable available to the release job.
       - name: Upload executable
         uses: actions/upload-artifact@v4
         with:
-          name: sprite-extractor-${{ matrix.os }}
-          path: dist/
+          name: ${{ matrix.name }}
+          path: dist/${{ matrix.name }}${{ matrix.extension }}
           if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Only publish releases for version tags.
+    if: startsWith(github.ref, 'refs/tags/')
+
+    steps:
+      - name: Download executables
+        uses: actions/download-artifact@v4
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true
