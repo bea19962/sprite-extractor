@@ -16,3 +16,8 @@ dist/
 
 # VS Code
 .vscode/
+
+# PyInstaller
+build/
+dist/
+*.spec
