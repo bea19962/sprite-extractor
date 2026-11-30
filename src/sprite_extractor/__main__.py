@@ -22,28 +22,6 @@ from sprite_extractor.ui import (
 from sprite_extractor.utility.image import get_image_metadata
 
 
-
-def main() -> None:
-    """Run the Sprite Extractor application."""
-    args = parse_args()
-    interactive = len(sys.argv) == 1
-
-    show_intro()
-
-    while True:
-        run_extraction(args)
-
-        if not interactive or not ask_continue():
-            break
-
-    if interactive:
-        console.print(
-            "Thank you for using Sprite Extractor!",
-            style="secondary",
-        )
-
-
-
 def run_extraction(args: argparse.Namespace) -> None:
 
     show_section("EXTRACTION SETTINGS")
@@ -134,6 +112,26 @@ def run_extraction(args: argparse.Namespace) -> None:
     except (OSError, ValueError) as error:
         show_error(str(error))
         raise SystemExit(1) from error
+    
+def main() -> None:
+    """Run the Sprite Extractor application."""
+    args = parse_args()
+    interactive = len(sys.argv) == 1
+
+    show_intro()
+
+    while True:
+        run_extraction(args)
+
+        if not interactive or not ask_continue():
+            break
+
+    if interactive:
+        console.print(
+            "Thank you for using Sprite Extractor!",
+            style="secondary",
+        )
+
 
 
 if __name__ == "__main__":
