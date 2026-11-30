@@ -1,7 +1,11 @@
 """Visual theme configuration for Sprite Extractor."""
+import shutil
+from typing import Final
 
 from rich.console import Console
 from rich.theme import Theme
+
+MAX_WIDTH: Final[int] = 60
 
 THEME = Theme(
     {
@@ -13,4 +17,9 @@ THEME = Theme(
     }
 )
 
-console = Console(theme=THEME)
+terminal_width = shutil.get_terminal_size().columns
+
+console = Console(
+    theme=THEME,
+    width=min(MAX_WIDTH, terminal_width),
+)

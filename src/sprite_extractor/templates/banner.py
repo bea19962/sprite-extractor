@@ -5,9 +5,8 @@ from typing import Final
 from rich.live import Live
 from rich.text import Text
 
-from sprite_extractor.templates.theme import console
+from sprite_extractor.templates.theme import MAX_WIDTH, console
 
-WIDTH: Final[int] = 60
 HEIGHT: Final[int] = 12
 INTRO_DURATION: Final[float] = 2.5
 STARS: Final[int] = 40
@@ -27,8 +26,8 @@ LOGO = r"""
 def render_starfield(
     stars: list[tuple[int, int, int]],
     frame: int,
-    width: int = WIDTH,
-    height: int = HEIGHT,
+    width: int,
+    height: int,
 ) -> Text:
     """Render a frame of the animated starfield."""
     grid = [[" " for _ in range(width)] for _ in range(height)]
@@ -58,7 +57,7 @@ def show_intro(
     duration: float = INTRO_DURATION,
 ) -> None:
     """Display an animated starfield with a centered ASCII logo."""
-    width = min(WIDTH, console.width)
+    width = min(MAX_WIDTH, console.width)
     height = HEIGHT
 
     if not console.is_terminal or width < 30:
