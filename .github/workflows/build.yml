@@ -23,6 +23,7 @@ jobs:
           - os: windows-latest
             name: sprite-extractor-windows-x64
             extension: .exe
+            icon_args: "--icon assets/icons/icon.ico"
 
           - os: ubuntu-22.04
             name: sprite-extractor-linux-x64
@@ -55,6 +56,7 @@ jobs:
           uv run pyinstaller
           --onefile
           --name ${{ matrix.name }}
+          ${{ matrix.icon_args }}
           --collect-all sprite_extractor
           src/sprite_extractor/__main__.py
 
