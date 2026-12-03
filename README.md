@@ -26,9 +26,7 @@ No Python or uv installation is required when using the standalone executable.
 
 ### Windows
 
-Double-click the downloaded executable to start the interactive CLI.
-
-Since the executable is currently unsigned, Windows SmartScreen may display a security warning. Only proceed if you trust the downloaded file.
+**Note:** Since the executable is currently unsigned, Windows SmartScreen may display a security warning. Only proceed if you trust the downloaded file.
 
 ### Linux
 
