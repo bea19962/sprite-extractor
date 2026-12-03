@@ -15,12 +15,12 @@ A tiny CLI tool for extracting sprites from sprite sheets and exporting them in 
 
 Download the standalone executable for your operating system from the [GitHub Releases](https://github.com/bea19962/sprite-extractor/releases) page.
 
-| Operating system | Executable |
-| --- | --- |
-| Windows (x64) | `sprite-extractor-windows-x64.exe` |
-| Linux (x64) | `sprite-extractor-linux-x64` |
-| macOS (Apple Silicon) | `sprite-extractor-macos-arm64` |
-| macOS (Intel) | `sprite-extractor-macos-x64` |
+| Operating system | Executable |Tested|
+| --- | --- | --- |
+| Windows (x64) | `sprite-extractor-windows-x64.exe` | Tested | 
+| Linux (x64) | `sprite-extractor-linux-x64` | Tested | 
+| macOS (Apple Silicon) | `sprite-extractor-macos-arm64` | not tested |
+| macOS (Intel) | `sprite-extractor-macos-x64` | not tested | 
 
 No Python or uv installation is required when using the standalone executable.
 
@@ -77,19 +77,18 @@ The application guides you through the extraction process:
 Alternatively, provide the image path and tile dimensions directly:
 
 ```bash
-uv run sprite-extractor sprites.png -w 32 -H 32
+uv run sprite-extractor <path-to.image> -w 32 -H 32
 ```
 
 Specify a custom output directory:
-
 ```bash
-uv run sprite-extractor sprites.png -w 32 -H 32 -o assets/sprites
+uv run sprite-extractor <path-to.image> -w 32 -H 32 -o assets/sprites
 ```
 
 Extract sprites with SCSS boilerplate:
 
 ```bash
-uv run sprite-extractor sprites.png -w 32 -H 32 -e scss
+uv run sprite-extractor <path-to.image> -w 32 -H 32 -e scss
 ```
 
 The same arguments can be used with the standalone executable.
